@@ -1,3 +1,5 @@
+PillFill's primary goal is to make getting and managing your prescription history easy. This document describes the technical details of how the aggregation process works.
+
 ![Getting your medical record](https://d262ilb51hltx0.cloudfront.net/max/2000/1*7N0uLanOzHtxENrYicWYBg.png)
 
 ###Aggregating Prescription Information
