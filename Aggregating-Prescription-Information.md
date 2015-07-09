@@ -82,7 +82,7 @@ Each one of the IDs in the `rxListResult` represents a single prescription. Cong
 
 ###Accessing a Prescription
 
-Accessing one of the prescriptions in the RxListResult is easy. A call to the /service/v1/prescription/{rxId} endpoint will return all of the available information about the entry:
+Accessing one of the prescriptions in the RxListResult is easy. A call to the `/service/v1/prescription/{rxid}` endpoint will return all of the available information about the entry:
 
 ```JSON
 { 
