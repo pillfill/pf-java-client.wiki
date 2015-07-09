@@ -2,7 +2,7 @@
 
 ###Aggregating Prescription Information
 
-Let’s try downloading our prescription data and see how we can make sense of it. We’ll start by POSTing a RX Aggregation Request:
+Let’s try downloading our prescription data and see how we can make sense of it. We’ll start by [POSTing a RX Aggregation Request](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/submitAggregateRxTask):
 
 ```JSON
 {
@@ -15,7 +15,7 @@ Let’s try downloading our prescription data and see how we can make sense of i
 
 When you submit this request, a secure worker process preforms a one-time extraction of Rx information from the account. Neither the provided username, password, nor any personally identifiable information is retained after the process completes.
 
-As of today, you can request aggregations on the following account types:
+As of today, you can request aggregations on the [supported account types](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/getSupportedAccountTypes):
 
 * Caremark
 * Catamaran
@@ -40,7 +40,7 @@ Once you POST the request, you’ll get a status message back with a request ID 
 }
 ```
 
-To check the progress of the request, GET the task ID from the previous message. If you submit the fictitious information from above (test@walgreens.com), you’ll get an understandable error about the account information being incorrect:
+To check the progress of the request, [use the taskId from the perform a HTTP GET on the existing request](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/getAggregateRxTask). If you submit the fictitious information from above (test@walgreens.com), you’ll get an understandable error about the account information being incorrect:
 
 ```JSON
 { 
@@ -63,7 +63,7 @@ Now, let’s try it again with a real account and a valid password. While the ac
 }
 ```
 
-The process takes about 10–30 seconds depending on how many prescriptions the account has included. You can continue polling the same URL until the process completes:
+The process takes about 10–30 seconds depending on how many prescriptions the account has included. You can [continue polling the same URL](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/getAggregateRxTask) until the process completes:
 
 ```JSON
 { 
@@ -82,7 +82,7 @@ Each one of the IDs in the `rxListResult` represents a single prescription. Cong
 
 ###Accessing a Prescription
 
-Accessing one of the prescriptions in the RxListResult is easy. A call to the `/service/v1/prescription/{rxid}` endpoint will return all of the available information about the entry:
+Accessing one of the prescriptions in the RxListResult is easy. A call to the [prescription endpoint](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/getPrescriptions_0) will return all of the available information about the entry:
 
 ```JSON
 { 
