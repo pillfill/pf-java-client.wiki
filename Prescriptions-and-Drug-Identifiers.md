@@ -34,7 +34,7 @@ The three most important identifiers included in the prescription data are the *
 
 ###Identifier Relationships
 
-The natural question to ask at this point is “Why so many identifiers?” Believe it or not, each provides a different different levels of understanding to what the medication actually is — a question that can be surprisingly hard to answer at times. Let’s consider _Ibuprofen_(brand name: *Advil* or *Motrin*) as an example. Depending on the situation, you have to consider it from different perspectives:
+The natural question to ask at this point is "Why so many identifiers?" Believe it or not, each provides a different different levels of understanding to what the medication actually is — a question that can be surprisingly hard to answer at times. Let’s consider _Ibuprofen_(brand name: *Advil* or *Motrin*) as an example. Depending on the situation, you have to consider it from different perspectives:
 
 > ##### Drug Ingredients (**UNII**): 
 > Which drugs are included / what are the active ingredients? (e.g. Ibuprofen, Acetaminophen & Caffeine)
@@ -69,11 +69,11 @@ If the drug is found to have any alerts, you’ll get them back in the result se
 
 ```JSON
 { 
-“ndc”: [ “00603388821" ], 
-“type”: “recall”, 
-“reason”: [ “Qualitest Issues Voluntary, Nationwide Recall for One Lot of Hydrocodone Bitartrate and Acetaminophen Tablets, USP 10 mg/500 mg Due to the Potential for Oversized Tablets” ], 
-“resolution”: [], 
-“additionalInfoUrl”:  “http://www.fda.gov/Safety/Recalls/ucm318827.htm"
+"ndc": ["00603388821"], 
+"type": "recall", 
+"reason": [ "Qualitest Issues Voluntary, Nationwide Recall for One Lot of Hydrocodone Bitartrate and Acetaminophen Tablets, USP 10 mg/500 mg Due to the Potential for Oversized Tablets" ], 
+"resolution": [], 
+"additionalInfoUrl":  "http://www.fda.gov/Safety/Recalls/ucm318827.htm"
 }
 ```
 
@@ -91,7 +91,7 @@ For this service to operate correctly, the prescription must have the SplId avai
      "ingredientName": "Omeprazole",
      "currentLoad": 91,
      "mrtd": 2,
-     "relatedRxs": [RX-ID_0,RX-ID_1]
+     "relatedRxs": ["RX-ID_0","RX-ID_1"]
 }
 ```
 
@@ -104,24 +104,35 @@ To check for potential drug interactions, we’re going to use a NIH-provided RE
 When an interaction is found, a response is generated with some (fairly basic) detail about why the interaction is relevant:
 
 ```JSON
-{…
-"fullInteractionType":[
 {
-"MinConcept":[
-{"rxcui":"152923",
-"name":"Simvastatin 40 MG Oral Tablet [Zocor]","tty":"SBD"},
-{"rxcui":"656659",
-"name":"bosentan 125 MG Oral Tablet","tty":"SCD"}],
-…
-"description":"Bosentan may decrease the serum concentration of simvastatin by increasing its metabolism. Monitor for changes in the therapeutic and adverse effects of simvastatin if bosentan is initiated, discontinued or dose changed."}]},
-…},
-{"minConcept":[
-{"rxcui":"152923","name":"Simvastatin 40 MG Oral Tablet [Zocor]","tty":"SBD"},
-{"rxcui":"207106","name":"Fluconazole 50 MG Oral Tablet [Diflucan]","tty":"SBD"}],
-…
-"description":"Increased risk of myopathy/rhabdomyolysis"
+  "fullInteractionType":[{
+    "minConcept":[
+      {
+       "rxcui":"152923",
+       "name":"Simvastatin 40 MG Oral Tablet [Zocor]",
+	   "tty":"SBD"
+      },
+      {"rxcui":"656659",
+       "name":"bosentan 125 MG Oral Tablet",
+	   "tty":"SCD"}
+    ],
+    "description":"Bosentan may decrease the serum concentration of simvastatin by increasing its metabolism. Monitor for changes in the therapeutic and adverse effects of simvastatin if bosentan is initiated, discontinued or dose changed."
+  },
+  {
+    "minConcept":[
+      {
+       "rxcui":"152923",
+       "name":"Simvastatin 40 MG Oral Tablet [Zocor]",
+       "tty":"SBD"
+      },
+      {
+       "rxcui":"207106",
+       "name":"Fluconazole 50 MG Oral Tablet [Diflucan]",
+       "tty":"SBD"}
+    ],
+    "description":"Increased risk of myopathy/rhabdomyolysis"
+  }]
 }
-]}
 ```
 
 ###Summary
