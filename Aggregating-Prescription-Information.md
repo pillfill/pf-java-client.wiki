@@ -15,7 +15,7 @@ Let’s try downloading our prescription data and see how we can make sense of i
 }
 ```
 
-When you submit this request, a secure worker process is created by the PillFill backend server preforms a one-time extraction of Rx information from the account. Neither the provided username, password, nor any personally identifiable information is retained after the process completes.
+When you submit this request, the account information is securely transmitted (via SSL/TLS) to the PillFill Server. A secure worker process is temporarily created to preform a one-time extraction of Rx information from the account. No credentials or sensitive information (including the username, password, or other PII) is retained after this process completes.
 
 As of today, you can request aggregations on the [supported account types](https://developer.pillfill.com/apis/?url=/service/api-docs?group=rx-aggregation-api-v1#!/rx-aggregation-service/getSupportedAccountTypes):
 
